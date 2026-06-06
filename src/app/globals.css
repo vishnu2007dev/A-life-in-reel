@@ -1,0 +1,220 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Design Tokens ───────────────────────────────────────────────────────── */
+:root {
+  --color-background: #050505;
+  --color-gold: #c9a96e;
+  --color-gold-dim: #8b7044;
+  --color-gold-bright: #e8c98a;
+  --color-paper: #f5f1e8;
+  --color-gray: #a0a0a0;
+  --color-dark: #0d0d0d;
+  --color-mid: #1a1a1a;
+
+  --font-playfair: "Playfair Display", Georgia, serif;
+  --font-inter: "Inter", system-ui, sans-serif;
+
+  --chapter-gutter: clamp(1.5rem, 5vw, 5rem);
+  --section-pad-y: clamp(5rem, 12vh, 10rem);
+}
+
+/* ─── Base Reset ──────────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background-color: var(--color-background);
+  color: var(--color-paper);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: auto; /* Lenis manages smooth scroll */
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-paper);
+  font-family: var(--font-inter);
+  overflow-x: hidden;
+}
+
+/* ─── Custom Scrollbar ────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 3px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-background);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-gold-dim);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gold);
+}
+
+/* ─── Text Selection ──────────────────────────────────────────────────────── */
+::selection {
+  background-color: rgba(201, 169, 110, 0.25);
+  color: var(--color-gold-bright);
+}
+
+/* ─── Focus Outline ───────────────────────────────────────────────────────── */
+:focus-visible {
+  outline: 1px solid rgba(201, 169, 110, 0.5);
+  outline-offset: 3px;
+}
+
+/* ─── Images ──────────────────────────────────────────────────────────────── */
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* ─── Typography Utilities ────────────────────────────────────────────────── */
+.font-editorial {
+  font-family: var(--font-playfair);
+  font-style: italic;
+  letter-spacing: -0.02em;
+}
+
+.text-gold-gradient {
+  background: linear-gradient(
+    135deg,
+    var(--color-gold-dim) 0%,
+    var(--color-gold) 40%,
+    var(--color-gold-bright) 60%,
+    var(--color-gold) 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Film Grain Overlay ──────────────────────────────────────────────────── */
+.film-grain-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.045;
+  mix-blend-mode: overlay;
+}
+
+.film-grain-overlay::after {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 128px 128px;
+  animation: grain 0.4s steps(1) infinite;
+}
+
+/* ─── Chapter Sections ────────────────────────────────────────────────────── */
+.chapter-section {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--color-background);
+}
+
+/* ─── Gold Rule ───────────────────────────────────────────────────────────── */
+.gold-rule {
+  width: 3rem;
+  height: 1px;
+  background-color: var(--color-gold);
+  display: block;
+}
+
+/* ─── Projector Vignette ──────────────────────────────────────────────────── */
+.projector-vignette {
+  background: radial-gradient(
+    ellipse at center,
+    transparent 40%,
+    rgba(5, 5, 5, 0.6) 70%,
+    rgba(5, 5, 5, 0.95) 100%
+  );
+}
+
+/* ─── Newspaper Paper Texture ─────────────────────────────────────────────── */
+.paper-texture {
+  background-color: var(--color-paper);
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 27px,
+      rgba(0, 0, 0, 0.04) 27px,
+      rgba(0, 0, 0, 0.04) 28px
+    );
+}
+
+/* ─── Terminal / CRT ──────────────────────────────────────────────────────── */
+.crt-scanline {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(160, 160, 160, 0.12),
+    transparent
+  );
+  animation: scanline 8s linear infinite;
+  pointer-events: none;
+}
+
+/* ─── Horizontal Scroll Container ────────────────────────────────────────── */
+.horizontal-track {
+  display: flex;
+  flex-wrap: nowrap;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+/* ─── Museum Exhibit Card ─────────────────────────────────────────────────── */
+.exhibit-card {
+  flex-shrink: 0;
+  position: relative;
+}
+.exhibit-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(5, 5, 5, 0.85) 0%,
+    rgba(5, 5, 5, 0.1) 50%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+/* ─── GSAP Will-change ────────────────────────────────────────────────────── */
+.gsap-animated {
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+/* ─── R3F Canvas Wrapper ──────────────────────────────────────────────────── */
+.r3f-canvas-wrapper canvas {
+  display: block;
+  outline: none;
+}
+
+/* ─── Utilities ───────────────────────────────────────────────────────────── */
+.clip-none { clip-path: none; }
+
+/* Prevent FOUC on client-only components */
+.gsap-hidden { opacity: 0; }
