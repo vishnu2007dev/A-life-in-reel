@@ -8,26 +8,6 @@ import ChapterTitle from "@/components/ui/ChapterTitle";
 import AnimatedContent from "@/components/reactbits/AnimatedContent";
 import { CH04 } from "@/data/story";
 
-/* Teach TypeScript about the <model-viewer> web component */
-declare global {
-  namespace JSX {
-    interface IntrinsicElements {
-      "model-viewer": React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>, HTMLElement> & {
-        src?: string;
-        alt?: string;
-        "auto-rotate"?: boolean | string;
-        "camera-controls"?: boolean | string;
-        "shadow-intensity"?: string;
-        exposure?: string;
-        "environment-image"?: string;
-        "rotation-per-second"?: string;
-        style?: React.CSSProperties;
-        className?: string;
-      };
-    }
-  }
-}
-
 export default function Chapter04() {
   const sectionRef    = useRef<HTMLDivElement>(null);
   const milestonesRef = useRef<HTMLDivElement[]>([]);

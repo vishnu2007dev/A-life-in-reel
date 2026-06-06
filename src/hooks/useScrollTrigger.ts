@@ -46,7 +46,9 @@ export function useScrollTrigger(
  * Pin + scrub helper. Returns a ref to attach to the section container.
  * The section is pinned for `scrollLength` pixels of scroll distance.
  */
-export function usePinnedSection(scrollLength: number = window?.innerHeight * 2 ?? 1400) {
+export function usePinnedSection(
+  scrollLength: number = typeof window !== "undefined" ? window.innerHeight * 2 : 1400
+) {
   const sectionRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
