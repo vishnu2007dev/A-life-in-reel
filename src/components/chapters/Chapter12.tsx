@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { useGSAP } from "@gsap/react";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import TrueFocus from "@/components/reactbits/TrueFocus";
@@ -111,6 +112,15 @@ export default function Chapter12() {
             <p className="ch11-line mt-2 font-inter text-cinema-gray/35 text-[10px] tracking-[0.35em] uppercase">
               {CH12.dates}
             </p>
+
+            <div className="ch11-line mt-6 md:mt-8 flex justify-center lg:justify-start">
+              <Link
+                href="/comments"
+                className="inline-flex items-center gap-2 rounded-sm border border-gold/35 bg-gold/5 px-5 py-2.5 font-inter text-[10px] tracking-[0.35em] uppercase text-gold/90 hover:bg-gold/15 hover:border-gold/55 transition-colors"
+              >
+                Share a memory
+              </Link>
+            </div>
           </div>
         </div>
       </div>

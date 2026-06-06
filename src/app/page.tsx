@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import FilmReel from "@/components/layout/FilmReel";
 import FloatingNav from "@/components/layout/FloatingNav";
+import ShareStoryTag from "@/components/layout/ShareStoryTag";
 import Noise from "@/components/reactbits/Noise";
 import HeroSection from "@/components/sections/HeroSection";
 
@@ -30,6 +31,9 @@ export default function Home() {
 
       {/* Persistent left-edge film reel strip */}
       <FilmReel />
+
+      {/* Top-right memory link */}
+      <ShareStoryTag />
 
       {/* Right-edge chapter dot navigation */}
       <FloatingNav />
